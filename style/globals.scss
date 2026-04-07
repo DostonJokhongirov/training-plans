@@ -1,0 +1,13 @@
+@use "./reset.scss";
+@use "./layout.scss";
+@import "tailwindcss";
+
+@theme {
+    --color-gray-bg: #232829;
+    --color-timer-gold: #FFBB00;
+    --color-timer-red: #FF4E4E;
+    --font-montserrat: var(--font-montserrat);
+    --font-raleway: var(--font-raleway);
+    --font-montserrat: var(--font-gilray);
+}
+

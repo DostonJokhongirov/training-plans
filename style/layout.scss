@@ -1,0 +1,11 @@
+.container {
+    width: min(100%, 1216px);
+    margin: 0 auto;
+}
+
+@media (width < 1216px) {
+    .container {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+}
