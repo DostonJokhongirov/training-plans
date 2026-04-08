@@ -3,11 +3,44 @@
 @import "tailwindcss";
 
 @theme {
+    --color-plans-yellow: #fdb056;
     --color-gray-bg: #232829;
-    --color-timer-gold: #FFBB00;
-    --color-timer-red: #FF4E4E;
+    --color-timer-gold: #ffbb00;
+    --color-timer-red: #ff4e4e;
+    --color-card-gray: #313637;
     --font-montserrat: var(--font-montserrat);
     --font-raleway: var(--font-raleway);
     --font-montserrat: var(--font-gilray);
+    --animate-pulse: pulse 1.2s ease-in-out infinite;
+    --animate-appear: appear 0.8s ease-in-out;
+    @keyframes pulse {
+        0% {
+            transform: scale(1.05);
+            opacity: 0.7;
+        }
+        50% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1.05);
+            opacity: 0.7;
+        }
+    }
+    @keyframes appear {
+        0% {
+            opacity: 0.7;
+            transform: translateY(15px)
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
 }
 
+@layer components {
+    .timer {
+        @apply leading-[110%] font-raleway text-[clamp(1.5rem,3.2vw,2.5rem)];
+    }
+}

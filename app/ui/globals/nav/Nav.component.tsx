@@ -14,14 +14,14 @@ interface NavProps {
 export function Nav({ className }: NavProps) {
     const [timeLeft, setTimeLeft] = useState(120);
     const [redColor, setRedColor] = useState(false);
-    const [whiteColor, setWhiteColor] = useState(false);
+    const [timeEnd, setTimeEnd] = useState(false);
 
     useEffect(() => {
         const timer = setInterval(() => {
             setTimeLeft((prev) => {
                 if (prev <= 1) {
                     clearInterval(timer);
-                    setWhiteColor(true);
+                    setTimeEnd(true);
                     setRedColor(false)
                     return 0;
                 }
@@ -46,15 +46,15 @@ export function Nav({ className }: NavProps) {
                     Успейте открыть пробную неделю
                 </span>
                 <div className="flex items-center justify-cente justify-between w-[clamp(7rem,13.5vw,10rem)]">
-                    <Image alt="star" src={redColor ? starRed: whiteColor ? starWhite: starImg} />
+                    <Image alt="star" src={redColor ? starRed: timeEnd ? starWhite: starImg} />
                     <div
-                        className={`flex items-center gap-1.5`}
+                        className={`flex items-center gap-1.5 ${redColor ? "animate-pulse": ""}`}
                     >
-                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${whiteColor ? "text-white" : ""} leading-[110%] font-raleway text-[clamp(1.5rem,3.2vw,2.5rem)]`}>{minutes.toString().padStart(2, "0")}</span>
-                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${whiteColor ? "text-white" : ""} leading-[110%] font-raleway text-[clamp(1.5rem,3.2vw,2.5rem)]`}>:</span>
-                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${whiteColor ? "text-white" : ""} leading-[110%] font-raleway text-[clamp(1.5rem,3.2vw,2.5rem)]`}>{seconds.toString().padStart(2, "0")}</span>
+                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${timeEnd ? "text-white" : ""} timer`}>{minutes.toString().padStart(2, "0")}</span>
+                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${timeEnd ? "text-white" : ""} timer`}>:</span>
+                        <span className={`${redColor ? "text-timer-red" : "text-timer-gold"} ${timeEnd ? "text-white" : ""} timer`}>{seconds.toString().padStart(2, "0")}</span>
                     </div>
-                    <Image alt="star" src={redColor ? starRed: whiteColor ? starWhite: starImg}/>
+                    <Image alt="star" src={redColor ? starRed: timeEnd ? starWhite: starImg}/>
                 </div>
             </div>
         </nav>
